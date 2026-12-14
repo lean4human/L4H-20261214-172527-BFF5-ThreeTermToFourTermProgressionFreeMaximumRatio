@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-172527-BFF5-ThreeTermToFourTermProgressionFreeMaximumRatio",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "07b38618aeef426077094227592ced72f8c15be4a1b1b83d34393a5d81eded47",
+      "source": {
+        "revision": "88a0628377d065f2a1b175f741ea2867684a19e2",
+        "path": "README.md",
+        "sha256": "56ca2e167ac679c93f861d83936df5980f785b24c0a6d78228b8fbca2f873b12",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős, 1980, Section 1, page 92, in the paragraph on the ratio for adjacent progression lengths.",
+        "prior_credit": "Erdős attributes the observation about consecutive lengths to Endre Szemerédi and explicitly singles out the comparison of lengths three and four."
+      },
+      "reading": {
+        "en": {
+          "statement": "For positive integers $N$ and $k\\ge 3$, let $r_k(N)$ be the largest cardinality of a subset of $\\{1,\\ldots,N\\}$ containing no nontrivial $k$-term arithmetic progression. A nontrivial progression has the form $a,a+d,\\ldots,a+(k-1)d$ with integers $a$ and $d$, where $d>0$. Does the following limit hold?\n$$\\lim_{N\\to\\infty}\\frac{r_3(N)}{r_4(N)}=0$$",
+          "title": "Does the ratio of the three-term and four-term progression-free maximum sizes tend to zero?",
+          "value": "The limit asks whether avoiding three-term progressions forces an asymptotically smaller maximum than avoiding four-term progressions."
+        },
+        "zh": {
+          "statement": "设 $N$ 为正整数，$k\\ge 3$ 为整数。令 $r_k(N)$ 为 $\\{1,\\ldots,N\\}$ 中不含非平凡 $k$ 项等差数列的子集的最大基数。非平凡等差数列形如 $a,a+d,\\ldots,a+(k-1)d$，其中 $a$ 和 $d$ 为整数且 $d>0$。 下式是否成立？\n$$\\lim_{N\\to\\infty}\\frac{r_3(N)}{r_4(N)}=0$$",
+          "title": "不含三项与不含四项等差数列的最大子集大小之比是否趋于零",
+          "value": "这个极限检验禁止三项等差数列所得到的最大子集，是否在渐近意义下严格小于禁止四项等差数列所得到的最大子集。"
+        }
+      }
+    }
+  }
 }
