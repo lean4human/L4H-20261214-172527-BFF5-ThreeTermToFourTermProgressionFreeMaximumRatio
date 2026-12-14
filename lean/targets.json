@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "07b38618aeef426077094227592ced72f8c15be4a1b1b83d34393a5d81eded47",
-      "source": {
-        "revision": "fe9b3361c8fbf4fe3dc445dc25f34212c79b1764",
-        "path": "README.md",
-        "sha256": "86ee5eaa302f6a54388f39f8ae5c42118e5d3304dfe4e226b2456f82c27a18cb",
-        "authors": [
-          "Paul Erdős"
-        ],
-        "locator": "Erdős, 1980, Section 1, page 92, in the paragraph on the ratio for adjacent progression lengths.",
-        "prior_credit": "Erdős attributes the observation about consecutive lengths to Endre Szemerédi and explicitly singles out the comparison of lengths three and four."
-      },
       "reading": {
         "en": {
           "statement": "For positive integers $N$ and $k\\ge 3$, let $r_k(N)$ be the largest cardinality of a subset of $\\{1,\\ldots,N\\}$ containing no nontrivial $k$-term arithmetic progression. A nontrivial progression has the form $a,a+d,\\ldots,a+(k-1)d$ with integers $a$ and $d$, where $d>0$. Does the following limit hold?\n$$\\lim_{N\\to\\infty}\\frac{r_3(N)}{r_4(N)}=0$$",
@@ -35,7 +23,43 @@
           "title": "不含三项与不含四项等差数列的最大子集大小之比是否趋于零",
           "value": "这个极限检验禁止三项等差数列所得到的最大子集，是否在渐近意义下严格小于禁止四项等差数列所得到的最大子集。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "N≥1 时两个最大基数都至少为一。N=0 的约定只出现一次，改变有限前缀对全自然数极限无影响。",
+        "correspondence": {
+          "conclusion": "这个实数比值 r_3(N)/r_4(N) 在所有足够大的 N 上任意接近零。",
+          "correspondence": "原比值和现代比值之差至多为 1/(r_4(N)+1)，而二的幂提供无界的可行基数下界。",
+          "definitions": "冻结 r_k(N) 为 [1,N] 内不含正公差 k 项等差数列的最大基数。原刊强制阈值等于冻结最大值加一。",
+          "hypotheses": "长度固定为三与四，N 遍历自然数并趋于无穷，等差数列公差严格为正。",
+          "reviewer": "site-review-9xkAEA8BtMLCnYUpkP_MFe4qc_wObzGisDBfJCCH5yY",
+          "scope": "覆盖文中明确点名的三项与四项情形。取否定时，可用某个正距离和任意大的 N 见证极限失败。",
+          "source_statement": "1980 印页 92 给出相邻长度比 r_k(n)/r_{k+1}(n)→0，并在下一句明确点名 k=3。"
+        },
+        "dependencies": "Mathlib 的 Finset.Icc、自然数 sSup 与 Filter.Tendsto 提供表达。两种 r_k 定义的极限等价使用长度单调性和二幂构造。",
+        "domains": "自然数 N 为区间长度，等差数列的首项与公差在自然数中编码。最大基数转成实数再相除。",
+        "evidence": {
+          "audit_sha256": "4beb215d5f63bd858d92bc79e095221582247f3480349ae673fc280de08f7f15",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d0bd716d13ea6c3f674ea231782d1be48c1a5c09540f37db39ce404970a97c5c"
+        },
+        "nonvacuity": "二的幂提供任意大小的无三项等差数列子集，分母趋于无穷。比值始终位于零和一之间。",
+        "preparer": "site-publication-fe9b3361c8fbf4fe3dc445dc25f34212c79b1764",
+        "reviewer": "site-review-9xkAEA8BtMLCnYUpkP_MFe4qc_wObzGisDBfJCCH5yY",
+        "source_sha256": "86ee5eaa302f6a54388f39f8ae5c42118e5d3304dfe4e226b2456f82c27a18cb",
+        "target_digest": "07b38618aeef426077094227592ced72f8c15be4a1b1b83d34393a5d81eded47"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Erdős, 1980, Section 1, page 92, in the paragraph on the ratio for adjacent progression lengths.",
+        "path": "README.md",
+        "prior_credit": "Erdős attributes the observation about consecutive lengths to Endre Szemerédi and explicitly singles out the comparison of lengths three and four.",
+        "revision": "fe9b3361c8fbf4fe3dc445dc25f34212c79b1764",
+        "sha256": "86ee5eaa302f6a54388f39f8ae5c42118e5d3304dfe4e226b2456f82c27a18cb"
+      },
+      "state": "ready",
+      "target_digest": "07b38618aeef426077094227592ced72f8c15be4a1b1b83d34393a5d81eded47"
     }
   }
 }

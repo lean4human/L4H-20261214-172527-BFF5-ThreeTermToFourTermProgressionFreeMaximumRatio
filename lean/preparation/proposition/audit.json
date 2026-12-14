@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N=0 时两个最大值都为零，此点不影响极限。固定的正 N 由单元素集合保证分母严格为正。",
+      "clause": "three-to-four-full-sequence-limit",
+      "conclusion": "要求三项避让的最大基数除以四项避让的最大基数趋于零。atTop 取全序列，目标邻域为实数零。",
+      "definitions": "原阈值是迫使出现 k 项进程的最小大小，现代最大无进程子集比阈值少一。有限区间的候选极值用 sSup 表达。",
+      "dependencies": "自然数上确界、有限区间枚举和实数滤子极限来自 Mathlib。阈值比较只需区间内的二幂与三项前缀。",
+      "hypotheses": "等差数列公差严格为正，所有 k 项落在同一候选子集。区间含首尾，N 为正时分母最大基数至少一。",
+      "nonvacuity": "不同二幂不可能组成三项等差数列，给出 r_4(N) 的无界下界。把现代两个最大值都加一只留下趋零的差。",
+      "quantifiers": "固定 k=3 后，分母长度固定为四。对所有足够大的自然数 N 要求两最大值的实数比值接近零。",
+      "scope_and_credit": "印页 92 由 Erdős 记载，原段将一般相邻长度观察归于 Szemerédi，另由 Erdős 明确点名 k=3。首提的独立优先权仍待考。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d0bd716d13ea6c3f674ea231782d1be48c1a5c09540f37db39ce404970a97c5c",
+  "repository": "lean4human/L4H-20261214-172527-BFF5-ThreeTermToFourTermProgressionFreeMaximumRatio",
+  "reviewer_operation": "site-review-9xkAEA8BtMLCnYUpkP_MFe4qc_wObzGisDBfJCCH5yY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1980 印页 92 明确把相邻长度比和 k=3 联系起来。现代最大值替换阈值后，两比值之差趋零。目标或其否定可以完整回答这一固定长度子问。",
+  "source_digest": "86ee5eaa302f6a54388f39f8ae5c42118e5d3304dfe4e226b2456f82c27a18cb",
+  "target_id": "proposition"
+}
