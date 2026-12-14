@@ -1,0 +1,75 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For positive integers $N$ and $k\\ge 3$, let $r_k(N)$ be the largest cardinality of a subset of $\\{1,\\ldots,N\\}$ containing no nontrivial $k$-term arithmetic progression. A nontrivial progression has the form $a,a+d,\\ldots,a+(k-1)d$ with integers $a$ and $d$, where $d>0$. Does the following limit hold?\n$$\\lim_{N\\to\\infty}\\frac{r_3(N)}{r_4(N)}=0$$",
+      "id": "three-to-four-full-sequence-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop := (\nlet r : ℕ → ℕ → ℕ := fun k N =>\n  sSup ({m : ℕ | ∃ A : Finset ℕ,\n    A ⊆ Finset.Icc 1 N ∧\n    (¬ (∃ a d : ℕ, 0 < d ∧ ∀ i : ℕ, i < k → a + i * d ∈ A)) ∧\n    A.card = m} : Set ℕ)\nFilter.Tendsto\n  (fun N : ℕ => (r 3 N : ℝ) / (r 4 N : ℝ))\n  Filter.atTop (nhds (0 : ℝ))\n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fe9b3361c8fbf4fe3dc445dc25f34212c79b1764",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition isolates the length-three case on the full sequence of intervals and uses the modern extremal-size convention.",
+      "credit": "Erdős records Szemerédi’s adjacent-length remark in 1980 and expressly highlights the case of progressions with three terms on printed page 92.",
+      "motivation": "Avoiding three terms is more restrictive than avoiding four. The source asks whether the ratio of the corresponding extremal sizes tends to zero.",
+      "statement": "For positive integers $N$ and $k\\ge 3$, let $r_k(N)$ be the largest cardinality of a subset of $\\{1,\\ldots,N\\}$ containing no nontrivial $k$-term arithmetic progression. A nontrivial progression has the form $a,a+d,\\ldots,a+(k-1)d$ with integers $a$ and $d$, where $d>0$. Does the following limit hold?\n$$\\lim_{N\\to\\infty}\\frac{r_3(N)}{r_4(N)}=0$$",
+      "title": "Does the ratio of the three-term and four-term progression-free maximum sizes tend to zero?"
+    },
+    "zh": {
+      "contribution": "冻结目标采用现代最大基数定义，固定长度三和四，在所有正整数区间长度上取极限。",
+      "credit": "Erdős 于 1980 年印页 92 记录 Szemerédi 的相邻长度观察，并专门指出 三项等差数列的情形。",
+      "motivation": "禁止三项等差数列会限制最大子集的大小，原文问它与四项情形的最大大小之比是否趋于零。",
+      "statement": "设 $N$ 为正整数，$k\\ge 3$ 为整数。令 $r_k(N)$ 为 $\\{1,\\ldots,N\\}$ 中不含非平凡 $k$ 项等差数列的子集的最大基数。非平凡等差数列形如 $a,a+d,\\ldots,a+(k-1)d$，其中 $a$ 和 $d$ 为整数且 $d>0$。 下式是否成立？\n$$\\lim_{N\\to\\infty}\\frac{r_3(N)}{r_4(N)}=0$$",
+      "title": "不含三项与不含四项等差数列的最大子集大小之比是否趋于零"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-172527-BFF5-ThreeTermToFourTermProgressionFreeMaximumRatio",
+  "review_scope": {
+    "boundary_cases": "N≥1 时两个最大基数都至少为一。N=0 的约定只出现一次，改变有限前缀对全自然数极限无影响。",
+    "correspondence": {
+      "conclusion": "这个实数比值 r_3(N)/r_4(N) 在所有足够大的 N 上任意接近零。",
+      "correspondence": "原比值和现代比值之差至多为 1/(r_4(N)+1)，而二的幂提供无界的可行基数下界。",
+      "definitions": "冻结 r_k(N) 为 [1,N] 内不含正公差 k 项等差数列的最大基数。原刊强制阈值等于冻结最大值加一。",
+      "hypotheses": "长度固定为三与四，N 遍历自然数并趋于无穷，等差数列公差严格为正。",
+      "reviewer": "site-review-9xkAEA8BtMLCnYUpkP_MFe4qc_wObzGisDBfJCCH5yY",
+      "scope": "覆盖文中明确点名的三项与四项情形。取否定时，可用某个正距离和任意大的 N 见证极限失败。",
+      "source_statement": "1980 印页 92 给出相邻长度比 r_k(n)/r_{k+1}(n)→0，并在下一句明确点名 k=3。"
+    },
+    "dependencies": "Mathlib 的 Finset.Icc、自然数 sSup 与 Filter.Tendsto 提供表达。两种 r_k 定义的极限等价使用长度单调性和二幂构造。",
+    "domains": "自然数 N 为区间长度，等差数列的首项与公差在自然数中编码。最大基数转成实数再相除。",
+    "nonvacuity": "二的幂提供任意大小的无三项等差数列子集，分母趋于无穷。比值始终位于零和一之间。",
+    "preparer": "site-publication-fe9b3361c8fbf4fe3dc445dc25f34212c79b1764",
+    "reviewer": "site-review-9xkAEA8BtMLCnYUpkP_MFe4qc_wObzGisDBfJCCH5yY",
+    "source_sha256": "86ee5eaa302f6a54388f39f8ae5c42118e5d3304dfe4e226b2456f82c27a18cb",
+    "target_digest": "07b38618aeef426077094227592ced72f8c15be4a1b1b83d34393a5d81eded47"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Erdős, 1980, Section 1, page 92, in the paragraph on the ratio for adjacent progression lengths.",
+    "path": "README.md",
+    "prior_credit": "Erdős attributes the observation about consecutive lengths to Endre Szemerédi and explicitly singles out the comparison of lengths three and four.",
+    "revision": "fe9b3361c8fbf4fe3dc445dc25f34212c79b1764",
+    "sha256": "86ee5eaa302f6a54388f39f8ae5c42118e5d3304dfe4e226b2456f82c27a18cb"
+  },
+  "source_digest": "86ee5eaa302f6a54388f39f8ae5c42118e5d3304dfe4e226b2456f82c27a18cb",
+  "sources": {
+    "README.md": {
+      "sha256": "86ee5eaa302f6a54388f39f8ae5c42118e5d3304dfe4e226b2456f82c27a18cb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet r : ℕ → ℕ → ℕ := fun k N =>\n  sSup ({m : ℕ | ∃ A : Finset ℕ,\n    A ⊆ Finset.Icc 1 N ∧\n    (¬ (∃ a d : ℕ, 0 < d ∧ ∀ i : ℕ, i < k → a + i * d ∈ A)) ∧\n    A.card = m} : Set ℕ)\nFilter.Tendsto\n  (fun N : ℕ => (r 3 N : ℝ) / (r 4 N : ℝ))\n  Filter.atTop (nhds (0 : ℝ))\n)\n",
+    "state": "preparing",
+    "target_digest": "07b38618aeef426077094227592ced72f8c15be4a1b1b83d34393a5d81eded47"
+  },
+  "target_id": "proposition"
+}
